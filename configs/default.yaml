@@ -1,0 +1,56 @@
+# All tunable settings live here. Every script accepts --config <file>.
+seed: 7
+
+data:
+  root: data
+  image_size: 416          # synthetic render size; also the longest side kept for imported photos if larger_side is null
+  larger_side: 1280        # imported photos are downscaled to this longest side (never upscaled)
+  illumination: none       # none | flatfield | clahe  (recorded in the model card and re-applied at inference)
+
+synthetic:                 # procedurally rendered knit, NOT real fabric
+  n_train: 900
+  n_val: 200
+  n_test: 200              # per test domain
+  clean_fraction: 0.35
+
+splits:                    # used for real sources (FabriD / local)
+  val: 0.15
+  test: 0.15
+  holdout_fraction: 0.2    # share of images reserved as "unseen fabric"
+  holdout_colours: []      # e.g. [blue, red]; empty = chosen automatically
+  session_gap_seconds: 30  # photos closer than this are one capture session
+
+yolo:
+  weights: yolo11n.pt
+  imgsz: 416               # raise to 960-1280 for FabriD: its needle marks are a few pixels wide
+  epochs: 25
+  batch: 16
+  hsv_h: 0.1
+  hsv_s: 0.6
+  hsv_v: 0.45
+  fliplr: 0.5
+  flipud: 0.5
+  degrees: 5.0
+  scale: 0.3
+  mosaic: 0.6
+
+anomaly:                   # PatchCore
+  imgsz: 320
+  max_train_images: 320
+  bank_size: 4000
+  candidate_patches: 60000
+  lighting_augment: true
+  threshold_quantile: 0.98 # of defect-free validation scores (sets the target false-alarm rate at ~2%)
+
+evaluation:
+  hit_iou: 0.1             # class-agnostic localisation hit used to compare both models
+  adaptation_shots: [5, 20, 40]
+  yolo_finetune_epochs: 8
+
+inspection:
+  field_of_view_mm: 300    # fabric length visible in the frame, along the travel direction
+  min_hits: 2              # frames a defect must appear in before it is counted
+  exposure_s: 0.002
+  overlap: 0.3
+  grade_min_length_m: 5    # shorter pieces are reported but not graded
+  accept_points: 40        # four-point system limit per 100 square yards

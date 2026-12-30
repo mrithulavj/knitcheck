@@ -1,0 +1,7 @@
+# Overrides for real photographs with very small needle marks. Needs a GPU.
+yolo:
+  imgsz: 960
+  epochs: 80
+  batch: 8
+anomaly:
+  imgsz: 512

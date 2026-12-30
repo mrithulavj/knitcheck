@@ -1,0 +1,29 @@
+{
+  "kind": "anomaly",
+  "trained_on": "synthetic",
+  "note": "Trained on SYNTHETIC rendered fabric only. Not validated on real fabric.",
+  "created": "2026-12-30T11:12:19+00:00",
+  "hardware": "CPU: Intel(R) Xeon(R) Processor @ 2.30GHz, 4 threads",
+  "seed": 7,
+  "illumination": "none",
+  "train_colours": [
+    "beige",
+    "black",
+    "grey",
+    "navy",
+    "red",
+    "white"
+  ],
+  "train_structures": [
+    "jersey",
+    "rib"
+  ],
+  "base": "ResNet-18 (ImageNet)",
+  "imgsz": 320,
+  "n_train": 317,
+  "bank_size": 4000,
+  "threshold": 0.4820145726203918,
+  "threshold_quantile": 0.98,
+  "n_calibration": 71,
+  "fit_seconds": 31.7
+}
