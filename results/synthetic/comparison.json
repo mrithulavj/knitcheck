@@ -1,0 +1,378 @@
+{
+  "meta": {
+    "experiment": "comparison",
+    "models": "synthetic",
+    "evaluated_on": "synthetic",
+    "hardware": "CPU: Intel(R) Xeon(R) Processor @ 2.30GHz, 4 threads",
+    "created": "2026-12-30T12:05:35+00:00"
+  },
+  "hit_iou": 0.1,
+  "yolo_threshold": {
+    "value": 0.25,
+    "chosen_on": "the model's own validation split",
+    "val_f1": 1.0
+  },
+  "models": {
+    "yolo": {
+      "card": {
+        "kind": "yolo",
+        "trained_on": "synthetic",
+        "note": "Trained on SYNTHETIC rendered fabric only. Not validated on real fabric.",
+        "created": "2026-12-30T11:53:18+00:00",
+        "hardware": "CPU: Intel(R) Xeon(R) Processor @ 2.30GHz, 4 threads",
+        "seed": 7,
+        "illumination": "none",
+        "train_colours": [
+          "beige",
+          "black",
+          "grey",
+          "navy",
+          "red",
+          "white"
+        ],
+        "train_structures": [
+          "jersey",
+          "rib"
+        ],
+        "base": "yolo11n.pt",
+        "epochs": 25,
+        "imgsz": 416,
+        "n_train": 900,
+        "confidence_threshold": 0.25
+      },
+      "latency": {
+        "median_ms": 19.7,
+        "p95_ms": 20.9,
+        "frames_per_second": 50.8,
+        "frame_size": [
+          416,
+          416
+        ]
+      },
+      "test": {
+        "test_seen": {
+          "images": 200,
+          "defects": 206,
+          "predictions": 207,
+          "precision": 1.0,
+          "precision_ci": [
+            0.9818,
+            1
+          ],
+          "recall": 0.9951,
+          "recall_ci": [
+            0.973,
+            0.9991
+          ],
+          "f1": 0.9975,
+          "missed_defect_rate": 0.0049,
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0,
+            0.052
+          ],
+          "image_recall": 1.0,
+          "category_accuracy": 0.9951,
+          "recall_by_category": {
+            "needle_mark": 1.0,
+            "hole": 1.0,
+            "stain": 1.0,
+            "missing_yarn": 0.9821
+          },
+          "map50": 0.9086,
+          "map50_95": 0.5531,
+          "ap50_by_category": {
+            "needle_mark": 0.8994,
+            "hole": 0.9802,
+            "stain": 0.9994,
+            "missing_yarn": 0.7553
+          },
+          "auroc": 1.0
+        },
+        "test_unseen_colour": {
+          "images": 200,
+          "defects": 190,
+          "predictions": 191,
+          "precision": 1.0,
+          "precision_ci": [
+            0.9803,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci": [
+            0.9802,
+            1.0
+          ],
+          "f1": 1.0,
+          "missed_defect_rate": 0.0,
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0,
+            0.052
+          ],
+          "image_recall": 1.0,
+          "category_accuracy": 1.0,
+          "recall_by_category": {
+            "needle_mark": 1.0,
+            "hole": 1.0,
+            "stain": 1.0,
+            "missing_yarn": 1.0
+          },
+          "map50": 0.9507,
+          "map50_95": 0.571,
+          "ap50_by_category": {
+            "needle_mark": 0.9411,
+            "hole": 1.0,
+            "stain": 1.0,
+            "missing_yarn": 0.8615
+          },
+          "auroc": 1.0
+        },
+        "test_unseen_pattern": {
+          "images": 200,
+          "defects": 195,
+          "predictions": 2673,
+          "precision": 0.0629,
+          "precision_ci": [
+            0.0543,
+            0.0727
+          ],
+          "recall": 0.7282,
+          "recall_ci": [
+            0.6618,
+            0.7858
+          ],
+          "f1": 0.1158,
+          "missed_defect_rate": 0.2718,
+          "false_positive_rate": 0.3714,
+          "false_positive_rate_ci": [
+            0.2677,
+            0.4885
+          ],
+          "image_recall": 0.8231,
+          "category_accuracy": 0.9507,
+          "recall_by_category": {
+            "needle_mark": 0.6122,
+            "hole": 0.8333,
+            "stain": 0.6875,
+            "missing_yarn": 0.7632
+          },
+          "map50": 0.272,
+          "map50_95": 0.1057,
+          "ap50_by_category": {
+            "needle_mark": 0.5381,
+            "hole": 0.187,
+            "stain": 0.0567,
+            "missing_yarn": 0.3062
+          },
+          "auroc": 0.7288
+        },
+        "test_unseen_texture": {
+          "images": 200,
+          "defects": 204,
+          "predictions": 184,
+          "precision": 0.9022,
+          "precision_ci": [
+            0.8507,
+            0.9372
+          ],
+          "recall": 0.7941,
+          "recall_ci": [
+            0.7334,
+            0.8439
+          ],
+          "f1": 0.8447,
+          "missed_defect_rate": 0.2059,
+          "false_positive_rate": 0.0857,
+          "false_positive_rate_ci": [
+            0.0399,
+            0.1747
+          ],
+          "image_recall": 0.9385,
+          "category_accuracy": 1.0,
+          "recall_by_category": {
+            "needle_mark": 0.6939,
+            "hole": 0.9483,
+            "stain": 0.8,
+            "missing_yarn": 0.7115
+          },
+          "map50": 0.7265,
+          "map50_95": 0.4266,
+          "ap50_by_category": {
+            "needle_mark": 0.617,
+            "hole": 0.9248,
+            "stain": 0.8618,
+            "missing_yarn": 0.5024
+          },
+          "auroc": 0.9815
+        }
+      }
+    },
+    "anomaly": {
+      "card": {
+        "kind": "anomaly",
+        "trained_on": "synthetic",
+        "note": "Trained on SYNTHETIC rendered fabric only. Not validated on real fabric.",
+        "created": "2026-12-30T11:12:19+00:00",
+        "hardware": "CPU: Intel(R) Xeon(R) Processor @ 2.30GHz, 4 threads",
+        "seed": 7,
+        "illumination": "none",
+        "train_colours": [
+          "beige",
+          "black",
+          "grey",
+          "navy",
+          "red",
+          "white"
+        ],
+        "train_structures": [
+          "jersey",
+          "rib"
+        ],
+        "base": "ResNet-18 (ImageNet)",
+        "imgsz": 320,
+        "n_train": 317,
+        "bank_size": 4000,
+        "threshold": 0.4820145726203918,
+        "threshold_quantile": 0.98,
+        "n_calibration": 71,
+        "fit_seconds": 31.7
+      },
+      "latency": {
+        "median_ms": 55.6,
+        "p95_ms": 70.9,
+        "frames_per_second": 18.0,
+        "frame_size": [
+          416,
+          416
+        ]
+      },
+      "test": {
+        "test_seen": {
+          "images": 200,
+          "defects": 206,
+          "predictions": 188,
+          "precision": 0.734,
+          "precision_ci": [
+            0.6667,
+            0.7921
+          ],
+          "recall": 0.6845,
+          "recall_ci": [
+            0.6181,
+            0.7441
+          ],
+          "f1": 0.7084,
+          "missed_defect_rate": 0.3155,
+          "false_positive_rate": 0.0429,
+          "false_positive_rate_ci": [
+            0.0147,
+            0.1186
+          ],
+          "image_recall": 0.9538,
+          "category_accuracy": null,
+          "recall_by_category": {
+            "needle_mark": 0.2941,
+            "hole": 0.8679,
+            "stain": 0.9783,
+            "missing_yarn": 0.625
+          },
+          "auroc": 0.9832
+        },
+        "test_unseen_colour": {
+          "images": 200,
+          "defects": 190,
+          "predictions": 320,
+          "precision": 0.425,
+          "precision_ci": [
+            0.372,
+            0.4797
+          ],
+          "recall": 0.7211,
+          "recall_ci": [
+            0.6534,
+            0.78
+          ],
+          "f1": 0.5348,
+          "missed_defect_rate": 0.2789,
+          "false_positive_rate": 0.5143,
+          "false_positive_rate_ci": [
+            0.3995,
+            0.6275
+          ],
+          "image_recall": 0.9846,
+          "category_accuracy": null,
+          "recall_by_category": {
+            "needle_mark": 0.2708,
+            "hole": 0.875,
+            "stain": 0.9535,
+            "missing_yarn": 0.8136
+          },
+          "auroc": 0.9776
+        },
+        "test_unseen_pattern": {
+          "images": 200,
+          "defects": 195,
+          "predictions": 3962,
+          "precision": 0.0295,
+          "precision_ci": [
+            0.0247,
+            0.0353
+          ],
+          "recall": 0.5641,
+          "recall_ci": [
+            0.4939,
+            0.6318
+          ],
+          "f1": 0.0561,
+          "missed_defect_rate": 0.4359,
+          "false_positive_rate": 0.9857,
+          "false_positive_rate_ci": [
+            0.9234,
+            0.9975
+          ],
+          "image_recall": 1.0,
+          "category_accuracy": null,
+          "recall_by_category": {
+            "needle_mark": 0.2653,
+            "hole": 0.7833,
+            "stain": 0.7708,
+            "missing_yarn": 0.3421
+          },
+          "auroc": 0.6375
+        },
+        "test_unseen_texture": {
+          "images": 200,
+          "defects": 204,
+          "predictions": 1410,
+          "precision": 0.0936,
+          "precision_ci": [
+            0.0795,
+            0.1099
+          ],
+          "recall": 0.6275,
+          "recall_ci": [
+            0.5593,
+            0.6909
+          ],
+          "f1": 0.1629,
+          "missed_defect_rate": 0.3725,
+          "false_positive_rate": 0.7143,
+          "false_positive_rate_ci": [
+            0.5995,
+            0.8068
+          ],
+          "image_recall": 1.0,
+          "category_accuracy": null,
+          "recall_by_category": {
+            "needle_mark": 0.2449,
+            "hole": 0.7931,
+            "stain": 0.9556,
+            "missing_yarn": 0.5192
+          },
+          "auroc": 0.9244
+        }
+      }
+    }
+  }
+}

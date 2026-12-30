@@ -1,0 +1,26 @@
+{
+  "kind": "yolo",
+  "trained_on": "synthetic",
+  "note": "Trained on SYNTHETIC rendered fabric only. Not validated on real fabric.",
+  "created": "2026-12-30T11:53:18+00:00",
+  "hardware": "CPU: Intel(R) Xeon(R) Processor @ 2.30GHz, 4 threads",
+  "seed": 7,
+  "illumination": "none",
+  "train_colours": [
+    "beige",
+    "black",
+    "grey",
+    "navy",
+    "red",
+    "white"
+  ],
+  "train_structures": [
+    "jersey",
+    "rib"
+  ],
+  "base": "yolo11n.pt",
+  "epochs": 25,
+  "imgsz": 416,
+  "n_train": 900,
+  "confidence_threshold": 0.25
+}

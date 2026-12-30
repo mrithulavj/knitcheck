@@ -1,0 +1,797 @@
+{
+  "meta": {
+    "experiment": "adaptation",
+    "models": "synthetic",
+    "evaluated_on": "synthetic",
+    "hardware": "CPU: Intel(R) Xeon(R) Processor @ 2.30GHz, 4 threads",
+    "created": "2026-12-30T12:28:32+00:00"
+  },
+  "orders": {
+    "Teal pique, solid": {
+      "yolo": [
+        {
+          "shots": 0,
+          "seconds": 0,
+          "images": 100,
+          "defects": 103,
+          "predictions": 47,
+          "precision": 0.9574,
+          "precision_ci": [
+            0.8575,
+            0.9883
+          ],
+          "recall": 0.4466,
+          "recall_ci": [
+            0.3542,
+            0.5428
+          ],
+          "f1": 0.6091,
+          "missed_defect_rate": 0.5534,
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0,
+            0.1043
+          ],
+          "image_recall": 0.5373,
+          "category_accuracy": 0.9783,
+          "recall_by_category": {
+            "needle_mark": 0.0,
+            "hole": 1.0,
+            "stain": 0.2581,
+            "missing_yarn": 0.5
+          }
+        },
+        {
+          "shots": 5,
+          "seconds": 77.6,
+          "images": 100,
+          "defects": 103,
+          "predictions": 84,
+          "precision": 0.9524,
+          "precision_ci": [
+            0.8839,
+            0.9813
+          ],
+          "recall": 0.7573,
+          "recall_ci": [
+            0.6662,
+            0.8299
+          ],
+          "f1": 0.8437,
+          "missed_defect_rate": 0.2427,
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0,
+            0.1043
+          ],
+          "image_recall": 0.8358,
+          "category_accuracy": 0.9615,
+          "recall_by_category": {
+            "needle_mark": 0.0952,
+            "hole": 1.0,
+            "stain": 0.8065,
+            "missing_yarn": 1.0
+          }
+        },
+        {
+          "shots": 20,
+          "seconds": 150.0,
+          "images": 100,
+          "defects": 103,
+          "predictions": 106,
+          "precision": 1.0,
+          "precision_ci": [
+            0.965,
+            1.0
+          ],
+          "recall": 0.9806,
+          "recall_ci": [
+            0.9319,
+            0.9947
+          ],
+          "f1": 0.9902,
+          "missed_defect_rate": 0.0194,
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0,
+            0.1043
+          ],
+          "image_recall": 0.9851,
+          "category_accuracy": 1.0,
+          "recall_by_category": {
+            "needle_mark": 0.9048,
+            "hole": 1.0,
+            "stain": 1.0,
+            "missing_yarn": 1.0
+          }
+        },
+        {
+          "shots": 40,
+          "seconds": 99.6,
+          "images": 100,
+          "defects": 103,
+          "predictions": 103,
+          "precision": 1.0,
+          "precision_ci": [
+            0.964,
+            1
+          ],
+          "recall": 0.9806,
+          "recall_ci": [
+            0.9319,
+            0.9947
+          ],
+          "f1": 0.9902,
+          "missed_defect_rate": 0.0194,
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0,
+            0.1043
+          ],
+          "image_recall": 0.9851,
+          "category_accuracy": 1.0,
+          "recall_by_category": {
+            "needle_mark": 0.9524,
+            "hole": 1.0,
+            "stain": 0.9677,
+            "missing_yarn": 1.0
+          }
+        }
+      ],
+      "anomaly": [
+        {
+          "shots": 0,
+          "seconds": 0,
+          "images": 100,
+          "defects": 103,
+          "predictions": 1047,
+          "precision": 0.0621,
+          "precision_ci": [
+            0.049,
+            0.0784
+          ],
+          "recall": 0.6408,
+          "recall_ci": [
+            0.5446,
+            0.7268
+          ],
+          "f1": 0.1132,
+          "missed_defect_rate": 0.3592,
+          "false_positive_rate": 1.0,
+          "false_positive_rate_ci": [
+            0.8957,
+            1
+          ],
+          "image_recall": 1.0,
+          "category_accuracy": null,
+          "recall_by_category": {
+            "needle_mark": 0.2857,
+            "hole": 1.0,
+            "stain": 0.871,
+            "missing_yarn": 0.3077
+          }
+        },
+        {
+          "shots": 5,
+          "seconds": 2.3,
+          "images": 100,
+          "defects": 103,
+          "predictions": 117,
+          "precision": 0.6838,
+          "precision_ci": [
+            0.5948,
+            0.761
+          ],
+          "recall": 0.8155,
+          "recall_ci": [
+            0.7298,
+            0.8786
+          ],
+          "f1": 0.7439,
+          "missed_defect_rate": 0.1845,
+          "false_positive_rate": 0.2727,
+          "false_positive_rate_ci": [
+            0.1507,
+            0.4422
+          ],
+          "image_recall": 0.9552,
+          "category_accuracy": null,
+          "recall_by_category": {
+            "needle_mark": 0.381,
+            "hole": 0.92,
+            "stain": 0.9677,
+            "missing_yarn": 0.8846
+          }
+        },
+        {
+          "shots": 20,
+          "seconds": 9.3,
+          "images": 100,
+          "defects": 103,
+          "predictions": 82,
+          "precision": 0.9146,
+          "precision_ci": [
+            0.8341,
+            0.958
+          ],
+          "recall": 0.7573,
+          "recall_ci": [
+            0.6662,
+            0.8299
+          ],
+          "f1": 0.8286,
+          "missed_defect_rate": 0.2427,
+          "false_positive_rate": 0.0303,
+          "false_positive_rate_ci": [
+            0.0054,
+            0.1532
+          ],
+          "image_recall": 0.8955,
+          "category_accuracy": null,
+          "recall_by_category": {
+            "needle_mark": 0.1905,
+            "hole": 0.92,
+            "stain": 0.9355,
+            "missing_yarn": 0.8462
+          }
+        },
+        {
+          "shots": 40,
+          "seconds": 16.3,
+          "images": 100,
+          "defects": 103,
+          "predictions": 86,
+          "precision": 0.9302,
+          "precision_ci": [
+            0.856,
+            0.9676
+          ],
+          "recall": 0.8058,
+          "recall_ci": [
+            0.719,
+            0.8706
+          ],
+          "f1": 0.8635,
+          "missed_defect_rate": 0.1942,
+          "false_positive_rate": 0.0303,
+          "false_positive_rate_ci": [
+            0.0054,
+            0.1532
+          ],
+          "image_recall": 0.9104,
+          "category_accuracy": null,
+          "recall_by_category": {
+            "needle_mark": 0.381,
+            "hole": 0.92,
+            "stain": 0.9355,
+            "missing_yarn": 0.8846
+          }
+        }
+      ]
+    },
+    "Mustard jersey, striped": {
+      "yolo": [
+        {
+          "shots": 0,
+          "seconds": 0,
+          "images": 100,
+          "defects": 113,
+          "predictions": 104,
+          "precision": 0.9904,
+          "precision_ci": [
+            0.9475,
+            0.9983
+          ],
+          "recall": 0.9027,
+          "recall_ci": [
+            0.8341,
+            0.9448
+          ],
+          "f1": 0.9445,
+          "missed_defect_rate": 0.0973,
+          "false_positive_rate": 0.0303,
+          "false_positive_rate_ci": [
+            0.0054,
+            0.1532
+          ],
+          "image_recall": 0.9552,
+          "category_accuracy": 1.0,
+          "recall_by_category": {
+            "needle_mark": 0.88,
+            "hole": 1.0,
+            "stain": 0.9118,
+            "missing_yarn": 0.7917
+          }
+        },
+        {
+          "shots": 5,
+          "seconds": 72.9,
+          "images": 100,
+          "defects": 113,
+          "predictions": 133,
+          "precision": 0.8947,
+          "precision_ci": [
+            0.8311,
+            0.9363
+          ],
+          "recall": 0.9115,
+          "recall_ci": [
+            0.8447,
+            0.9512
+          ],
+          "f1": 0.903,
+          "missed_defect_rate": 0.0885,
+          "false_positive_rate": 0.1515,
+          "false_positive_rate_ci": [
+            0.0665,
+            0.3092
+          ],
+          "image_recall": 0.9851,
+          "category_accuracy": 1.0,
+          "recall_by_category": {
+            "needle_mark": 0.88,
+            "hole": 1.0,
+            "stain": 0.9412,
+            "missing_yarn": 0.7917
+          }
+        },
+        {
+          "shots": 20,
+          "seconds": 72.9,
+          "images": 100,
+          "defects": 113,
+          "predictions": 117,
+          "precision": 0.9915,
+          "precision_ci": [
+            0.9532,
+            0.9985
+          ],
+          "recall": 0.9735,
+          "recall_ci": [
+            0.9248,
+            0.9909
+          ],
+          "f1": 0.9824,
+          "missed_defect_rate": 0.0265,
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0,
+            0.1043
+          ],
+          "image_recall": 1.0,
+          "category_accuracy": 0.9909,
+          "recall_by_category": {
+            "needle_mark": 1.0,
+            "hole": 1.0,
+            "stain": 0.9706,
+            "missing_yarn": 0.9167
+          }
+        },
+        {
+          "shots": 40,
+          "seconds": 86.5,
+          "images": 100,
+          "defects": 113,
+          "predictions": 117,
+          "precision": 1.0,
+          "precision_ci": [
+            0.9682,
+            1
+          ],
+          "recall": 0.9912,
+          "recall_ci": [
+            0.9516,
+            0.9984
+          ],
+          "f1": 0.9956,
+          "missed_defect_rate": 0.0088,
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0,
+            0.1043
+          ],
+          "image_recall": 1.0,
+          "category_accuracy": 1.0,
+          "recall_by_category": {
+            "needle_mark": 1.0,
+            "hole": 1.0,
+            "stain": 1.0,
+            "missing_yarn": 0.9583
+          }
+        }
+      ],
+      "anomaly": [
+        {
+          "shots": 0,
+          "seconds": 0,
+          "images": 100,
+          "defects": 113,
+          "predictions": 1546,
+          "precision": 0.0375,
+          "precision_ci": [
+            0.0291,
+            0.0482
+          ],
+          "recall": 0.4956,
+          "recall_ci": [
+            0.4051,
+            0.5864
+          ],
+          "f1": 0.0697,
+          "missed_defect_rate": 0.5044,
+          "false_positive_rate": 1.0,
+          "false_positive_rate_ci": [
+            0.8957,
+            1
+          ],
+          "image_recall": 1.0,
+          "category_accuracy": null,
+          "recall_by_category": {
+            "needle_mark": 0.08,
+            "hole": 0.9333,
+            "stain": 0.7059,
+            "missing_yarn": 0.0833
+          }
+        },
+        {
+          "shots": 5,
+          "seconds": 2.8,
+          "images": 100,
+          "defects": 113,
+          "predictions": 43,
+          "precision": 0.9302,
+          "precision_ci": [
+            0.8139,
+            0.976
+          ],
+          "recall": 0.354,
+          "recall_ci": [
+            0.2719,
+            0.4456
+          ],
+          "f1": 0.5128,
+          "missed_defect_rate": 0.646,
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0,
+            0.1043
+          ],
+          "image_recall": 0.5672,
+          "category_accuracy": null,
+          "recall_by_category": {
+            "needle_mark": 0.08,
+            "hole": 0.9333,
+            "stain": 0.2647,
+            "missing_yarn": 0.0417
+          }
+        },
+        {
+          "shots": 20,
+          "seconds": 9.0,
+          "images": 100,
+          "defects": 113,
+          "predictions": 42,
+          "precision": 0.9048,
+          "precision_ci": [
+            0.7793,
+            0.9623
+          ],
+          "recall": 0.3363,
+          "recall_ci": [
+            0.2558,
+            0.4275
+          ],
+          "f1": 0.4903,
+          "missed_defect_rate": 0.6637,
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0,
+            0.1043
+          ],
+          "image_recall": 0.5672,
+          "category_accuracy": null,
+          "recall_by_category": {
+            "needle_mark": 0.04,
+            "hole": 0.9333,
+            "stain": 0.2647,
+            "missing_yarn": 0.0
+          }
+        },
+        {
+          "shots": 40,
+          "seconds": 11.5,
+          "images": 100,
+          "defects": 113,
+          "predictions": 51,
+          "precision": 0.9412,
+          "precision_ci": [
+            0.8408,
+            0.9798
+          ],
+          "recall": 0.4248,
+          "recall_ci": [
+            0.3376,
+            0.5169
+          ],
+          "f1": 0.5854,
+          "missed_defect_rate": 0.5752,
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0,
+            0.1043
+          ],
+          "image_recall": 0.6418,
+          "category_accuracy": null,
+          "recall_by_category": {
+            "needle_mark": 0.2,
+            "hole": 0.9333,
+            "stain": 0.4118,
+            "missing_yarn": 0.0417
+          }
+        }
+      ]
+    },
+    "Pink terry, melange": {
+      "yolo": [
+        {
+          "shots": 0,
+          "seconds": 0,
+          "images": 100,
+          "defects": 104,
+          "predictions": 58,
+          "precision": 1.0,
+          "precision_ci": [
+            0.9379,
+            1
+          ],
+          "recall": 0.5481,
+          "recall_ci": [
+            0.4524,
+            0.6403
+          ],
+          "f1": 0.7081,
+          "missed_defect_rate": 0.4519,
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0,
+            0.1043
+          ],
+          "image_recall": 0.6567,
+          "category_accuracy": 0.9825,
+          "recall_by_category": {
+            "needle_mark": 0.2222,
+            "hole": 1.0,
+            "stain": 0.5862,
+            "missing_yarn": 0.4167
+          }
+        },
+        {
+          "shots": 5,
+          "seconds": 66.0,
+          "images": 100,
+          "defects": 104,
+          "predictions": 95,
+          "precision": 0.9263,
+          "precision_ci": [
+            0.8556,
+            0.9639
+          ],
+          "recall": 0.7981,
+          "recall_ci": [
+            0.711,
+            0.864
+          ],
+          "f1": 0.8574,
+          "missed_defect_rate": 0.2019,
+          "false_positive_rate": 0.1212,
+          "false_positive_rate_ci": [
+            0.0482,
+            0.2733
+          ],
+          "image_recall": 0.8657,
+          "category_accuracy": 1.0,
+          "recall_by_category": {
+            "needle_mark": 0.6296,
+            "hole": 1.0,
+            "stain": 0.8621,
+            "missing_yarn": 0.7083
+          }
+        },
+        {
+          "shots": 20,
+          "seconds": 79.3,
+          "images": 100,
+          "defects": 104,
+          "predictions": 86,
+          "precision": 1.0,
+          "precision_ci": [
+            0.9572,
+            1
+          ],
+          "recall": 0.8269,
+          "recall_ci": [
+            0.7429,
+            0.8876
+          ],
+          "f1": 0.9052,
+          "missed_defect_rate": 0.1731,
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0,
+            0.1043
+          ],
+          "image_recall": 0.8955,
+          "category_accuracy": 1.0,
+          "recall_by_category": {
+            "needle_mark": 0.6296,
+            "hole": 1.0,
+            "stain": 0.8966,
+            "missing_yarn": 0.7917
+          }
+        },
+        {
+          "shots": 40,
+          "seconds": 82.7,
+          "images": 100,
+          "defects": 104,
+          "predictions": 95,
+          "precision": 1.0,
+          "precision_ci": [
+            0.9611,
+            1
+          ],
+          "recall": 0.9231,
+          "recall_ci": [
+            0.8555,
+            0.9605
+          ],
+          "f1": 0.96,
+          "missed_defect_rate": 0.0769,
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0,
+            0.1043
+          ],
+          "image_recall": 0.9851,
+          "category_accuracy": 1.0,
+          "recall_by_category": {
+            "needle_mark": 0.7778,
+            "hole": 1.0,
+            "stain": 0.931,
+            "missing_yarn": 1.0
+          }
+        }
+      ],
+      "anomaly": [
+        {
+          "shots": 0,
+          "seconds": 0,
+          "images": 100,
+          "defects": 104,
+          "predictions": 972,
+          "precision": 0.071,
+          "precision_ci": [
+            0.0565,
+            0.0889
+          ],
+          "recall": 0.6442,
+          "recall_ci": [
+            0.5486,
+            0.7296
+          ],
+          "f1": 0.1279,
+          "missed_defect_rate": 0.3558,
+          "false_positive_rate": 1.0,
+          "false_positive_rate_ci": [
+            0.8957,
+            1
+          ],
+          "image_recall": 1.0,
+          "category_accuracy": null,
+          "recall_by_category": {
+            "needle_mark": 0.2593,
+            "hole": 0.9167,
+            "stain": 1.0,
+            "missing_yarn": 0.375
+          }
+        },
+        {
+          "shots": 5,
+          "seconds": 1.4,
+          "images": 100,
+          "defects": 104,
+          "predictions": 67,
+          "precision": 0.9552,
+          "precision_ci": [
+            0.8764,
+            0.9847
+          ],
+          "recall": 0.6154,
+          "recall_ci": [
+            0.5194,
+            0.7032
+          ],
+          "f1": 0.7485,
+          "missed_defect_rate": 0.3846,
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0,
+            0.1043
+          ],
+          "image_recall": 0.7761,
+          "category_accuracy": null,
+          "recall_by_category": {
+            "needle_mark": 0.0741,
+            "hole": 0.875,
+            "stain": 0.8966,
+            "missing_yarn": 0.625
+          }
+        },
+        {
+          "shots": 20,
+          "seconds": 9.3,
+          "images": 100,
+          "defects": 104,
+          "predictions": 70,
+          "precision": 0.9429,
+          "precision_ci": [
+            0.8621,
+            0.9776
+          ],
+          "recall": 0.6346,
+          "recall_ci": [
+            0.5388,
+            0.7208
+          ],
+          "f1": 0.7586,
+          "missed_defect_rate": 0.3654,
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0,
+            0.1043
+          ],
+          "image_recall": 0.8209,
+          "category_accuracy": null,
+          "recall_by_category": {
+            "needle_mark": 0.037,
+            "hole": 0.875,
+            "stain": 0.8966,
+            "missing_yarn": 0.75
+          }
+        },
+        {
+          "shots": 40,
+          "seconds": 16.2,
+          "images": 100,
+          "defects": 104,
+          "predictions": 70,
+          "precision": 0.9571,
+          "precision_ci": [
+            0.8814,
+            0.9853
+          ],
+          "recall": 0.6442,
+          "recall_ci": [
+            0.5486,
+            0.7296
+          ],
+          "f1": 0.7701,
+          "missed_defect_rate": 0.3558,
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci": [
+            0,
+            0.1043
+          ],
+          "image_recall": 0.8209,
+          "category_accuracy": null,
+          "recall_by_category": {
+            "needle_mark": 0.037,
+            "hole": 0.875,
+            "stain": 0.8966,
+            "missing_yarn": 0.7917
+          }
+        }
+      ]
+    }
+  }
+}

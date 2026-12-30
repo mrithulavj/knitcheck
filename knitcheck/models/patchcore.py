@@ -159,16 +159,25 @@ class PatchCore:
         """Connected regions above the threshold -> (peak score, box in image pixels)."""
         up = 4
         big = cv2.resize(amap, None, fx=up, fy=up, interpolation=cv2.INTER_CUBIC)
-        # hysteresis: a region needs a peak above the threshold, and extends to 90% of it
-        n, lab, stats, _ = cv2.connectedComponentsWithStats((big > 0.9 * self.threshold).astype(np.uint8), connectivity=8)
+        base = float(np.median(amap))
+        # one region per local peak above the threshold, cut at half the peak's height: features
+        # spread well beyond a thin defect, so everything above the threshold would be far too wide
+        peaks = (big == cv2.dilate(big, np.ones((5 * up, 5 * up), np.uint8))) & (big > self.threshold)
+        taken = np.zeros(big.shape, bool)
         sx, sy = width / big.shape[1], height / big.shape[0]
         out = []
-        for i in range(1, n):
-            peak = float(big[lab == i].max())
-            if peak > self.threshold:
-                x, y, w, h = stats[i, :4]
-                out.append((peak, (x * sx, y * sy, (x + w) * sx, (y + h) * sy)))
-        return out
+        for y, x in sorted(zip(*np.where(peaks)), key=lambda p: -big[p]):
+            if taken[y, x]:
+                continue
+            peak = float(big[y, x])
+            _, lab = cv2.connectedComponents((big > base + 0.5 * (peak - base)).astype(np.uint8), connectivity=8)
+            region = lab == lab[y, x]
+            if (region & taken).any():  # a shoulder of a stronger peak
+                continue
+            taken |= region
+            ys, xs = np.where(region)
+            out.append((peak, (xs.min() * sx, ys.min() * sy, (xs.max() + 1) * sx, (ys.max() + 1) * sy)))
+        return [(p, tuple(float(v) for v in b)) for p, b in out]
 
     # --- storage ---
     def save(self, path: str | Path) -> None:

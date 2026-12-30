@@ -253,7 +253,7 @@ def rolls(name: str, df: pd.DataFrame, cfg: dict) -> dict:
     for k, (title, fabric) in enumerate(fabrics.items()):
         for v, wobble in ((10, 0.0), (20, 0.0), (15, 0.5)):
             path = ROOT / "runs" / "rolls" / f"{k}_{v}_{wobble}.mp4"
-            truth = make_roll_video(path, 100 + k, fabric, v, cfg, wobble=wobble)
+            truth = make_roll_video(path, 200 + k, fabric, v, cfg, wobble=wobble)
             for kind, d in load_pair(name).items():
                 s = InspectionSession(FileSource(str(path)), d, cfg)
                 s.run()

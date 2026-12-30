@@ -47,7 +47,7 @@ for tab, key in zip(st.tabs([titles[k] for k in have]), have):
             first = {k: m[k]["test"][roles[0]] for k in KINDS}
             st.markdown(f"**On {ROLES[roles[0]].lower()}**, {first['yolo']['images']} test images with {first['yolo']['defects']} defects")
             rows = {"Precision": "precision", "Recall": "recall", "Missed defect rate": "missed_defect_rate",
-                    "False positive rate": "false_positive_rate", "AUROC (image level)": "auroc", "mAP at IoU 0.5": "map50",
+                    "False positive rate": "false_positive_rate", "Defective images flagged": "image_recall", "AUROC (image level)": "auroc", "mAP at IoU 0.5": "map50",
                     "mAP at IoU 0.5 to 0.95": "map50_95", "Correct category, of defects found": "category_accuracy"}
             st.dataframe(pd.DataFrame([{"Metric": t, **{MODEL_LABELS[k]: pct(first[k].get(f)) for k in KINDS}} for t, f in rows.items()]
                                       + [{"Metric": "Inference time per frame", **{MODEL_LABELS[k]: f"{m[k]['latency']['median_ms']:.0f} ms" for k in KINDS}}]),

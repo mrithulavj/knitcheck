@@ -93,10 +93,11 @@ def score(records: list[dict], threshold: float, hit_iou: float = 0.1) -> dict:
 
 
 def best_threshold(records, hit_iou) -> tuple[float, float]:
-    """Confidence with the highest F1. Call on the validation split only."""
+    """Confidence with the highest F1; the middle of the range when several tie. Validation split only."""
     grid = np.arange(0.05, 0.95, 0.05)
     f1 = [score(records, t, hit_iou)["f1"] for t in grid]
-    return round(float(grid[int(np.argmax(f1))]), 2), max(f1)
+    best = grid[np.isclose(f1, max(f1))]
+    return round(float(best[len(best) // 2]), 2), max(f1)
 
 
 def auroc(clean: list[float], bad: list[float]) -> float | None:

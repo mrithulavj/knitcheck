@@ -14,8 +14,8 @@ Categories: needle mark, hole, stain, missing yarn.
 
 ## Status
 
-- **No model here has been trained on real fabric yet.** FabriD has to be downloaded by hand (below). The bundled anomaly model was trained on *synthetic* rendered knit fabric, and the app says so wherever it shows a result.
-- YOLO training on the synthetic data and the experiments are still running. Until `results/` exists, there are no accuracy figures to quote.
+- **No model here has been trained on real fabric yet.** FabriD has to be downloaded by hand (below). Both bundled models were trained on *synthetic* rendered knit fabric, and the app says so wherever it shows a result.
+- All experiments have been run on synthetic fabric (results below). They compare the methods and do not predict accuracy in a mill.
 - Webcam and phone-camera input are implemented but have not been tried on physical hardware.
 - The FabriD importer was tested on an imitation of the published export format, not on the real file.
 
@@ -86,6 +86,24 @@ Local samples from Tiruppur units: see [docs/COLLECTING_SAMPLES.md](docs/COLLECT
 
 A defect counts as found when a box overlaps it with IoU of at least 0.1, ignoring category, so that both models are scored the same way. The YOLO threshold is chosen on validation data, the anomaly threshold on defect-free validation images.
 
+### Results on synthetic fabric
+
+200 images per group, 70 of them defect-free. Full figures with confidence intervals: `results/synthetic/`.
+
+| Test fabrics | YOLO recall | YOLO false alarms | Anomaly recall | Anomaly false alarms |
+|---|---|---|---|---|
+| Seen in training | 99.5% | 0% | 68.4% | 4.3% |
+| New colours | 100% | 0% | 72.1% | 51.4% |
+| New structures | 79.4% | 8.6% | 62.7% | 71.4% |
+| New patterns | 72.8% | 37.1% | 56.4% | 98.6% |
+
+False alarms are the share of defect-free images with at least one box. On new patterns YOLO's box precision is only 6%, because it marks every dot of dotted fabric (2,563 of its 2,673 boxes).
+
+- **New order:** with 20 images of the new fabric, YOLO (labelled images) reached 83% to 98% recall and the anomaly model (defect-free images) cut false alarms from 100% to 3% or less.
+- **Real photographs:** on 24 images from [msminhas93/FabricDefect](https://github.com/msminhas93/FabricDefect), YOLO located 4 defects; the anomaly model overlapped 20 but drew 287 boxes. Synthetic training does not transfer to real fabric.
+
+The anomaly box method, the YOLO threshold rule and the motion estimate were corrected after a first test run, and the affected experiments were rerun.
+
 ## Using a camera
 
 - **Webcam:** choose *Laptop webcam*. The app must run on the computer the camera is attached to.
@@ -114,6 +132,8 @@ Tests: `python -m pytest`
 
 - The four-point grade covers only the width in view and is indicative.
 - Image-based position fails if fabric moves more than about 40% of the picture between analysed frames.
+- The anomaly model misses most defects on striped fabric, even after adapting to it (34% to 42% recall).
+- Roll counting is not exact: YOLO added 3 extra records on each 12-defect synthetic roll of a seen fabric.
 - One training seed per model; small differences between results are not meaningful.
 
 ## Licences

@@ -32,6 +32,19 @@ def test_measured_motion(strip, shift):
     assert np.allclose(moved[1:], shift, atol=2.5)
 
 
+@pytest.mark.parametrize("structure,speed,stride", [("pique", 10, 1), ("jersey", 10, 1), ("terry", 20, 4), ("rib", 15, 2)])
+def test_roll_length_on_repeating_knits(tmp_path, cfg, structure, speed, stride):
+    """The stitch grid repeats and once made the estimator lose over a third of a roll."""
+    path = tmp_path / "v.mp4"
+    make_roll_video(path, 9, syn.Fabric("teal", structure, "solid", 6.5), speed, cfg, 4, length_px=2400, wobble=0.3)
+    src, m, total, last = FileSource(str(path), stride), MeasuredMotion(), 0.0, None
+    while (item := src.read()) is not None:
+        total += m.step(item[0], 0 if last is None else item[1] - last)
+        last = item[1]
+    step = speed * 1000 / 60 / (300 / 416) / 25 * stride * 1.3
+    assert 2400 - 416 - total < step + 0.015 * 2000 and total < (2400 - 416) * 1.015
+
+
 def test_orientation_always_moves_down():
     vector = {"down": (0, 1), "up": (0, -1), "left": (-1, 0), "right": (1, 0)}
     for d in DIRECTIONS:

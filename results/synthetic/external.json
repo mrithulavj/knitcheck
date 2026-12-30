@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "experiment": "external",
+    "models": "synthetic",
+    "evaluated_on": "real photographs (24)",
+    "hardware": "CPU: Intel(R) Xeon(R) Processor @ 2.30GHz, 4 threads",
+    "created": "2026-12-30T12:10:46+00:00"
+  },
+  "dataset": "msminhas93/FabricDefect (MIT licence)",
+  "skipped": 0,
+  "note": "Real photographs of other fabrics. No defect-free images, so no false positive rate; categories do not match, so only location is scored.",
+  "models": {
+    "yolo": {
+      "images": 24,
+      "defects": 24,
+      "predictions": 16,
+      "precision": 0.3125,
+      "recall": 0.1667,
+      "recall_ci": [
+        0.0668,
+        0.3585
+      ],
+      "missed_defect_rate": 0.8333
+    },
+    "anomaly": {
+      "images": 24,
+      "defects": 24,
+      "predictions": 287,
+      "precision": 0.0976,
+      "recall": 0.8333,
+      "recall_ci": [
+        0.6415,
+        0.9332
+      ],
+      "missed_defect_rate": 0.1667
+    }
+  }
+}
